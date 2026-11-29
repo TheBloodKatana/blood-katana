@@ -6,6 +6,7 @@ ORDER=['00_lang.js','00b_crisp.js','01_core.js','01b_music.js','02_data.js','02b
 js='\n'.join((S/f).read_text() for f in ORDER if (S/f).exists())
 js=js.replace("'__PLAYER_B64__'","'"+(S/'player_sheet.b64').read_text().strip()+"'")
 js=js.replace('__CHAR_B64__',(S/'char_sheets.json').read_text().strip())
+js=js.replace('__BOSS_MP3__',base64.b64encode((HERE/'music'/'boss.mp3').read_bytes()).decode())
 js=js.replace('__LANG_JSON__',(S/'lang.json').read_text().strip())
 js='(function(){"use strict";\n'+js+'\n})();'
 (TMP/'bk.js').write_text(js)
@@ -31,6 +32,7 @@ css+=face('DotGothic16',A/'dotgothic16-latin-400-normal.woff2',400,LAT)+face('Do
 if sub.exists():css+=face('DotGothic16',sub,400)
 css+=face('DotGothic16',A/'dotgothic16-cyrillic-400-normal.woff2',400,CYR)
 page=page.replace('/*__FONTS__*/',css)
+page=page.replace('__ICON_B64__','data:image/png;base64,'+b64(HERE/'logo'/'icon.png'))
 page=page.replace('__LOGO_B64__','data:image/webp;base64,'+b64(HERE/'logo'/'logo.webp'))
 assert '/*__SCRIPT__*/' in page
 out=page.replace('/*__SCRIPT__*/',js)

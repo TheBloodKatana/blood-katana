@@ -160,7 +160,7 @@ function setDrone(root){if(!AU.drone)return;const t=AU.ctx.currentTime;[1,1.5,2]
 const SCALES={in:[293.66,311.13,392,440,466.16,587.33,622.25,783.99,880],yo:[293.66,329.63,392,440,493.88,587.33,659.25,783.99,880],min:[220,261.63,293.66,329.63,392,440,523.25,587.33],hell:[146.83,155.56,196,220,233.08,293.66,311.13]};
 const TAIKO=[1,0,0,1,0,0,1,0,1,0,1,0,0,0,2,2];
 // ---------- the soundtrack director: which song plays, and whether its fight layers are in ----------
-const MUS={E:null,id:null,fight:null,next:null,at:0};
+const MUS={E:null,id:null,fight:null,next:null,at:0,rec:null};
 function songFor(){
   if(S.mode==='title')return'title';
   if(S.pro)return S.room&&S.room.pro===4?'kuroda':'castle';
@@ -169,12 +169,23 @@ function songFor(){
   if(S.gm&&S.gm.id==='rush')return'lord';
   const k=curBiome().key;return SONGS.some(x=>x.id===k)?k:'dojo';
 }
+// recorded tracks: decoded once, looped sample-exact, and played instead of the synth song with the same id
+const REC={lord:{b64:'__BOSS_MP3__',ls:2.83,le:58.618,buf:null,busy:false}};
+function recLoad(){const c=AU.ctx;for(const id in REC){const r=REC[id];if(r.buf||r.busy||r.bad)continue;r.busy=true;
+  try{const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    c.decodeAudioData(u.buffer,b=>{r.buf=b;r.b64=null;},()=>{r.bad=true;});}catch(_){r.bad=true;}}}
+function recPlay(id){const r=REC[id],c=AU.ctx;recStop(0.05);const src=c.createBufferSource(),g=c.createGain();src.buffer=r.buf;src.loop=true;
+  // +60ms keeps both loop points inside the baked tail, whatever priming the mp3 decoder leaves in
+  src.loopStart=r.ls+0.06;src.loopEnd=r.le+0.06;g.gain.setValueAtTime(0.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(1,c.currentTime+0.08);
+  src.connect(g);g.connect(AU.mus);src.start();MUS.rec={src,g,id};}
+function recStop(fade){const m=MUS.rec;if(!m)return;MUS.rec=null;const t=AU.ctx.currentTime;try{m.g.gain.setTargetAtTime(0,t,fade||0.25);m.src.stop(t+(fade||0.25)*6);}catch(_){}}
+const recReady=id=>!!(id&&REC[id]&&REC[id].buf);
 function musicTick(){
   const c=AU.ctx;if(!c)return;
-  if(!MUS.E){try{MUS.E=createEngine(c,AU.mus);}catch(_){return;}}
+  if(!MUS.E){try{MUS.E=createEngine(c,AU.mus);}catch(_){return;}recLoad();}
   const E=MUS.E,id=CFG.sound&&CFG.music?songFor():null,now=performance.now();
-  if(id!==MUS.next){MUS.next=id;MUS.at=now+(E.playing?700:0);if(E.playing)E.stop(0.25);const sg=SONGS.find(x=>x.id===id);if(sg)E.warm(sg);}
-  if(MUS.id!==MUS.next&&now>=MUS.at){MUS.id=MUS.next;const sg=SONGS.find(x=>x.id===MUS.id);if(sg){E.fight=!!MUS.fight;E.play(sg);}}
+  if(id!==MUS.next){MUS.next=id;MUS.at=now+(E.playing||MUS.rec?700:0);if(E.playing)E.stop(0.25);recStop();const sg=SONGS.find(x=>x.id===id);if(sg&&!recReady(id))E.warm(sg);}
+  if(MUS.id!==MUS.next&&now>=MUS.at){MUS.id=MUS.next;if(recReady(MUS.id))recPlay(MUS.id);else{const sg=SONGS.find(x=>x.id===MUS.id);if(sg){E.fight=!!MUS.fight;E.play(sg);}}}
   const fight=S.mode==='run'&&S.dead<=0&&S.enemies.some(e=>!e.T.dummy&&!e.practice&&!e.illusion);
   if(fight!==MUS.fight){MUS.fight=fight;E.setFight(fight);}
 }
