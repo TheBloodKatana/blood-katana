@@ -2,9 +2,9 @@
 const VERSION='1.0.0';
 const RUN_KEY='blood-katana-run-v1';
 const isApp=()=>!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():true));
-// Test builds show a Cheats section in Settings. Set this to false before a Play Store release.
-const CHEATS_BUILD=true;
-const devOn=()=>!!(CFG.dev||/[?&]dev\b/.test(location.search));
+// true: a test build with a Cheats section in Settings and hidden developer tools. false: the store build, with neither.
+const CHEATS_BUILD=false;
+const devOn=()=>CHEATS_BUILD&&!!(CFG.dev||/[?&]dev\b/.test(location.search));
 
 // ---------- a run is saved at the start of every floor; Continue picks it up there ----------
 function saveRun(){
@@ -141,7 +141,7 @@ $('helpTabs').addEventListener('click',e=>{if(e.target.closest('[data-hud]')){sf
 function openDebug(){$('dbgOv').hidden=false;}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){sfx('click');$(c.dataset.close).hidden=true;}});
 // the version on the title, tapped five times, unlocks the developer tools
-{let taps=0,tt=0;$('tVer').addEventListener('pointerdown',e=>{e.stopPropagation();const now=performance.now();taps=now-tt<600?taps+1:1;tt=now;if(taps>=5){taps=0;CFG.dev=!CFG.dev;save();text(P.x,P.y,'',C.ash);$('tVer').textContent=`v${VERSION}${CFG.dev?' · developer tools on':''}`;sfx(CFG.dev?'learn':'deny');}});}
+{let taps=0,tt=0;$('tVer').addEventListener('pointerdown',e=>{e.stopPropagation();const now=performance.now();taps=now-tt<600?taps+1:1;tt=now;if(CHEATS_BUILD&&taps>=5){taps=0;CFG.dev=!CFG.dev;save();text(P.x,P.y,'',C.ash);$('tVer').textContent=`v${VERSION}${CFG.dev?' · developer tools on':''}`;sfx(CFG.dev?'learn':'deny');}});}
 
 // ---------- haptics: phones only, and only when the setting is on ----------
 let buzzT=0;

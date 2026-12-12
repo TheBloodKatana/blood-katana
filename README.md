@@ -6,7 +6,7 @@ This folder is the Android app: the game (`www/index.html`) inside a Capacitor s
 The game itself runs offline and keeps saves on the phone. It uses the internet only for optional rewarded ads (Google AdMob) and Google Play Billing. Permissions: internet (ads and billing) and vibration (optional haptics).
 
 - App id: `com.blood_descent100.myapp` (change it in `capacitor.config.json` and `android/app/build.gradle` **before** your first upload to Google Play; it can never change after).
-- Version: 1.0.0 (versionCode 1). Bump both in `android/app/build.gradle` for every upload.
+- Version: 1.0.0 (versionCode 2). Bump both in `android/app/build.gradle` for every upload.
 - Landscape only, full screen, screen stays awake, Android back button opens the pause menu.
 - Targets Android 16 (API 36), runs on Android 7.0 (API 24) and newer.
 
@@ -58,4 +58,4 @@ The next run also uploads **blood-katana-release** with the `.aab` (upload this 
 - In-app products: create the product ids listed in `store/listing.md` in Play Console. Billing only works for builds installed from a Play test track, not sideloaded APKs. Until then the game shows a clearly labelled test purchase.
 - Data safety and the "Contains ads" declaration: see `store/listing.md`.
 - Content rating questionnaire: fantasy violence with blood; simulated gambling **yes** (a dice game and a prize spin for in-game items, no real money); no user-generated content; in-app purchases **yes**.
-- **Turn the cheats off.** Test builds show a Cheats section in Settings (invincible, one-hit kills, endless money, unlock everything). Set `CHEATS_BUILD=false` near the top of `game-src/src/06d_app.js`, rebuild the game with `python3 game-src/build.py`, and copy the result to `www/index.html` before you build the release.
+- **Cheats and developer tools are off** in store builds. For a private test build, set `CHEATS_BUILD=true` near the top of `game-src/src/06d_app.js`, rebuild the game with `python3 game-src/build.py`, and copy the result to `www/index.html`. Set it back to `false` before any upload to Google Play.

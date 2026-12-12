@@ -78,6 +78,8 @@ function loadCfg(){
     if(s.roster)for(const k of TKEYS)if(typeof s.roster[k]==='boolean')CFG.roster[k]=s.roster[k];
   }catch(_){}
   for(const k in DEF)if(typeof DEF[k]==='number'&&!Number.isFinite(CFG[k]))CFG[k]=DEF[k];
+  // a player updating from a test build must not keep the cheats they had switched on
+  if(!CHEATS_BUILD){for(const k of ['dev','god','infMeter','noTechCd','cheatMoney','cheatOhko','cheatTools','cheatTech'])CFG[k]=false;CFG.enemyAttack=CFG.enemyMove=true;}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(CFG));}catch(_){}}
 
