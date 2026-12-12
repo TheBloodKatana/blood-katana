@@ -1,4 +1,4 @@
-package com.blooddescent100.myapp;
+package com.blood_descent100.myapp;
 
 import android.os.Bundle;
 import android.view.WindowManager;
