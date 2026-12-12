@@ -1,6 +1,6 @@
 # Google Play store listing
 
-Developer name shown on Play: **OneManArmy**.
+Developer name shown on Play: **OneM4nArmy**.
 
 ## English
 **App name** (30 max): Blood Descent: 100 Floors
