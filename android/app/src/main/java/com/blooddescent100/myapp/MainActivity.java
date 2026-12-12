@@ -1,4 +1,4 @@
-package com.weirdanimations.bloodkatana;
+package com.blooddescent100.myapp;
 
 import android.os.Bundle;
 import android.view.WindowManager;

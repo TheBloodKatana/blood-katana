@@ -1,11 +1,11 @@
 # Blood Descent: 100 Floors for Android
 
-A game by OneM4nArmy. (The repository and the save data keep the old internal name, blood-katana, so existing saves and the Play package id are unaffected.)
+A game by OneM4nArmy. (The repository and the save data keep the old internal name, blood-katana, so existing saves are unaffected.)
 
 This folder is the Android app: the game (`www/index.html`) inside a Capacitor shell.
 The game itself runs offline and keeps saves on the phone. It uses the internet only for optional rewarded ads (Google AdMob) and Google Play Billing. Permissions: internet (ads and billing) and vibration (optional haptics).
 
-- App id: `com.weirdanimations.bloodkatana` (change it in `capacitor.config.json` and `android/app/build.gradle` **before** your first upload to Google Play; it can never change after).
+- App id: `com.blooddescent100.myapp` (change it in `capacitor.config.json` and `android/app/build.gradle` **before** your first upload to Google Play; it can never change after).
 - Version: 1.0.0 (versionCode 1). Bump both in `android/app/build.gradle` for every upload.
 - Landscape only, full screen, screen stays awake, Android back button opens the pause menu.
 - Targets Android 16 (API 36), runs on Android 7.0 (API 24) and newer.
