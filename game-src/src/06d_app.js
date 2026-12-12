@@ -92,6 +92,7 @@ const MENUS={
         <div class="mv-kanji">血階</div>
         <div><h4>A game by</h4><p data-notr>OneM4nArmy</p></div>
         <div><h4>Contact</h4><p data-notr><a class="mail" href="mailto:developonemanarmy@gmail.com">developonemanarmy@gmail.com</a></p><small>Bugs, ideas, or just to say hi</small></div>
+        <div><h4>Privacy policy</h4><p data-notr><a class="mail" href="https://thebloodkatana.github.io/onem4narmy-privacy/#blood-descent" target="_blank" rel="noopener">thebloodkatana.github.io/onem4narmy-privacy</a></p></div>
         <div><h4>Fonts</h4><p>Tiny5 · DotGothic16</p><small>Used under the SIL Open Font License 1.1</small></div>
         <div><h4>Thanks</h4><p>Everyone who died on level 1-1 so the rest of you didn't have to.</p></div>
         <small>Version ${VERSION}</small>

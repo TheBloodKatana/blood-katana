@@ -23,7 +23,7 @@ Blood Descent: 100 Floors is a fast samurai roguelite where every cut is drawn b
 • Feats, a bestiary, and eight wanderers who come to live at your shrine as you prove yourself.
 • The Blood Tree: bank shards between runs and grow new techniques forever.
 • Dress the part: outfits, blade finishes and slash colours. A free spin every day.
-• Plays offline. Ads only when you choose to watch one. Optional purchases are cosmetic.
+• Plays offline. Ads only when you choose to watch one. Optional purchases: cosmetics and koban, the in-game currency.
 
 ## Português (Brasil)
 **Nome**: Blood Descent: 100 Floors
@@ -46,7 +46,7 @@ Blood Descent: 100 Floors é um roguelite samurai rápido em que cada corte é d
 • Conquistas, um bestiário e oito andarilhos que vêm morar no seu santuário.
 • A Árvore de Sangue: guarde fragmentos entre as runs e aprenda novas técnicas para sempre.
 • Roupas, acabamentos de lâmina e cores de corte. Um giro grátis por dia.
-• Funciona offline. Anúncios só quando você escolhe assistir. Compras opcionais são cosméticas.
+• Funciona offline. Anúncios só quando você escolhe assistir. Compras opcionais: visuais e koban, a moeda do jogo.
 
 ## Español
 **Nombre**: Blood Descent: 100 Floors
@@ -69,7 +69,7 @@ Blood Descent: 100 Floors es un roguelite samurái veloz en el que cada corte lo
 • Logros, un bestiario y ocho viajeros que vienen a vivir a tu santuario.
 • El Árbol de Sangre: guarda fragmentos entre partidas y aprende nuevas técnicas para siempre.
 • Atuendos, acabados de hoja y colores de corte. Un giro gratis cada día.
-• Funciona sin conexión. Anuncios solo cuando eliges verlos. Las compras opcionales son cosméticas.
+• Funciona sin conexión. Anuncios solo cuando eliges verlos. Compras opcionales: cosméticos y koban, la moneda del juego.
 
 ## 日本語
 **アプリ名**: Blood Descent: 100 Floors
@@ -92,7 +92,7 @@ Blood Descent: 100 Floorsは、すべての斬撃を自分の手で描くスピ�
 • 功績、妖怪図鑑、そして実力を示すほど社に住みつく八人の流れ者。
 • 血樹：挑戦の合間に血晶を預け、新たな技を育て続けよう。
 • 装束、刀の仕上げ、斬撃の色で着飾ろう。毎日一回無料の福引。
-• オフラインで遊べる。広告は自分で選んだ時だけ。課金要素は見た目のみ。
+• オフラインで遊べる。広告は自分で選んだ時だけ。任意の課金は見た目アイテムとゲーム内通貨の小判。
 
 ## Français
 **Nom**: Blood Descent: 100 Floors
@@ -115,7 +115,7 @@ Blood Descent: 100 Floors est un roguelite samouraï nerveux où chaque coupe es
 • Exploits, un bestiaire et huit vagabonds qui viennent vivre à votre sanctuaire à mesure que vous faites vos preuves.
 • L'Arbre de sang : mettez des éclats de côté entre les parties et faites pousser de nouvelles techniques à l'infini.
 • Tenues, finitions de lame et couleurs de coupe. Un tirage gratuit chaque jour.
-• Jouable hors ligne. Des pubs uniquement si vous choisissez d'en regarder. Les achats optionnels sont purement cosmétiques.
+• Jouable hors ligne. Des pubs uniquement si vous choisissez d'en regarder. Achats optionnels : cosmétiques et koban, la monnaie du jeu.
 
 ## Русский
 **Название**: Blood Descent: 100 Floors
@@ -138,7 +138,7 @@ Blood Descent: 100 Floors — динамичный самурайский рог
 • Подвиги, бестиарий и восемь странников, которые поселяются в вашем святилище, когда вы докажете свою силу.
 • Кровавое древо: копите осколки между забегами и выращивайте новые техники бесконечно.
 • Наряды, отделка клинков и цвета разрезов. Бесплатный розыгрыш каждый день.
-• Играйте без интернета. Реклама — только если вы сами решите её посмотреть. Необязательные покупки — только косметика.
+• Играйте без интернета. Реклама — только если вы сами решите её посмотреть. Необязательные покупки: косметика и кобаны, игровая валюта.
 
 ## 简体中文
 **应用名称**: Blood Descent: 100 Floors
@@ -161,7 +161,7 @@ Blood Descent: 100 Floors 是一款节奏明快的武士肉鸽游戏，每一斩
 • 功绩、图鉴，以及随着你证明自己而入住神社的八位流浪者。
 • 血树：在挑战之间存下血晶，不断培育新的技。
 • 装束、刀身外观与斩击颜色。每天一次免费抽签。
-• 支持离线游玩。只有你主动选择时才会看广告。可选购买内容仅为外观。
+• 支持离线游玩。只有你主动选择时才会看广告。可选购买：外观和游戏货币小判。
 
 ## Category and tags
 Category: Games → Action (or Role Playing). Tags: Roguelike, Action, Samurai, Pixel art, Offline.
